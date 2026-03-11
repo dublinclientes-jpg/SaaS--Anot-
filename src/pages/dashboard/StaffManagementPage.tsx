@@ -9,6 +9,7 @@ import { Users, Plus, Search } from "lucide-react";
 import { toast } from "sonner";
 import { useActiveRestaurant } from "@/hooks/useActiveRestaurant";
 import { validateStrongPassword } from "@/shared/lib/validators";
+import { staffAuthApi } from "@/shared/lib/api/staffAuthApi";
 
 import { StaffTable } from "@/components/staff/StaffTable";
 import { StaffFormDialog } from "@/components/staff/StaffFormDialog";
@@ -49,16 +50,14 @@ export default function StaffManagementPage() {
   const createStaffMutation = useMutation({
     mutationFn: async (data: typeof formData) => {
       if (!restaurantId) throw new Error("Restaurante não encontrado");
-      const response = await fetch(
-        `https://wxiyjvtqgvbvcscbxxnq.supabase.co/functions/v1/staff-auth?action=create-staff`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind4aXlqdnRxZ3ZidmNzY2J4eG5xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjYxOTcxNjAsImV4cCI6MjA4MTc3MzE2MH0.03PrYEvv8xUUM-UVge_S4Kapo6RUBYkk5W0XPcxRg68' },
-          body: JSON.stringify({ store_id: restaurantId, name: data.name, cpf: data.cpf.replace(/\D/g, ""), role: data.role, password: data.password }),
-        }
-      );
-      const result = await response.json();
-      if (!response.ok || result.error) throw new Error(result.error || 'Erro ao criar usuário');
+      const result = await staffAuthApi.createStaff({
+        store_id: restaurantId,
+        name: data.name,
+        cpf: data.cpf.replace(/\D/g, ""),
+        role: data.role,
+        password: data.password,
+      });
+      if (result.error) throw new Error(result.error || 'Erro ao criar usuário');
       return { staff: result.staff };
     },
     onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["store-staff"] }); setShowCreateModal(false); setFormData({ name: "", cpf: "", role: "garcom", password: "" }); toast.success("Usuário criado com sucesso!"); },
@@ -69,16 +68,8 @@ export default function StaffManagementPage() {
     mutationFn: async ({ id, data }: { id: string; data: Partial<StaffMember> & { password?: string } }) => {
       if (!restaurantId) throw new Error("Restaurante não encontrado");
       if (data.password && data.password.length >= 6) {
-        const response = await fetch(
-          `https://wxiyjvtqgvbvcscbxxnq.supabase.co/functions/v1/staff-auth?action=update-password`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind4aXlqdnRxZ3ZidmNzY2J4eG5xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjYxOTcxNjAsImV4cCI6MjA4MTc3MzE2MH0.03PrYEvv8xUUM-UVge_S4Kapo6RUBYkk5W0XPcxRg68' },
-            body: JSON.stringify({ staff_id: id, password: data.password }),
-          }
-        );
-        const result = await response.json();
-        if (!response.ok || result.error) throw new Error(result.error || 'Erro ao atualizar senha');
+        const result = await staffAuthApi.updatePassword({ staff_id: id, password: data.password });
+        if (result.error) throw new Error(result.error || 'Erro ao atualizar senha');
       }
       const updateData: Record<string, unknown> = {};
       if (data.name) updateData.name = data.name;
