@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+    
+    <!-- Primary Meta Tags -->
+    <title>Anotô? | Pediu, chegou!</title>
+    <meta name="description" content="Anotô? - Pediu, chegou! Cardápio digital inteligente para seu estabelecimento. Gerencie pedidos, produtos e clientes de forma fácil e rápida.">
+    <meta name="author" content="Anotô" />
+    <meta name="keywords" content="cardápio digital, delivery, pedido online, restaurante, anotô, gestão de pedidos, cardápio online, sistema para restaurante">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    
+    <meta name="theme-color" content="#dc2626" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Anotô?" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="application-name" content="Anotô?">
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="/pwa-192x192.png" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anoto.lovable.app" />
+    <meta property="og:title" content="Anotô? | Pediu, chegou!">
+    <meta property="og:description" content="Anotô? - Pediu, chegou! Cardápio digital inteligente para seu estabelecimento. Gerencie pedidos, produtos e clientes de forma fácil e rápida.">
+    <meta property="og:image" content="/pwa-512x512.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Anotô?">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Anotô? | Pediu, chegou!">
+    <meta name="twitter:description" content="Anotô? - Pediu, chegou! Cardápio digital inteligente para seu estabelecimento. Gerencie pedidos, produtos e clientes de forma fácil e rápida.">
+    <meta name="twitter:image" content="/pwa-512x512.png" />
+    
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/pwa-512x512.png" />
+    <!-- manifest removed: PWA disabled -->
+    
+    <!-- Preconnect to external domains for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://wxiyjvtqgvbvcscbxxnq.supabase.co">
+    
+    <!-- DNS Prefetch for third-party resources -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    
+    <!-- Google Fonts - Only load Plus Jakarta Sans for landing/dashboard -->
+    <!-- Storefront fonts are loaded dynamically per-store in StorefrontPage -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Structured Data - Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Anotô?",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "Cardápio digital inteligente para restaurantes e estabelecimentos. Gerencie pedidos, produtos e clientes de forma fácil e rápida.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "ratingCount": "150"
+      }
+    }
+    </script>
+    
+    <style>
+      /* Critical CSS - Inline for faster first paint */
+      :root {
+        --sat: env(safe-area-inset-top);
+        --sar: env(safe-area-inset-right);
+        --sab: env(safe-area-inset-bottom);
+        --sal: env(safe-area-inset-left);
+      }
+      
+      .safe-area-top { padding-top: var(--sat); }
+      .safe-area-bottom { padding-bottom: max(var(--sab), 16px); }
+      .safe-area-left { padding-left: var(--sal); }
+      .safe-area-right { padding-right: var(--sar); }
+      
+      /* Prevent overscroll/bounce on iOS */
+      html, body {
+        overscroll-behavior: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      
+      /* Hide scrollbar but keep functionality */
+      body::-webkit-scrollbar {
+        display: none;
+      }
+      body {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      
+      /* Initial loading state — clean white, no spinner */
+      #root:empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background: #ffffff;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Pular para o conteúdo principal</a>
+    
+    <div id="root"></div>
+    <!-- One-time SW cleanup handled in main.tsx -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

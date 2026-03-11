@@ -1,0 +1,1 @@
+UPDATE categories SET display_mode = 'list' WHERE display_mode = 'cards';

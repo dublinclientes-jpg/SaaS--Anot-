@@ -1,0 +1,1 @@
+ALTER TABLE public.reviews DROP CONSTRAINT reviews_store_id_customer_phone_key;

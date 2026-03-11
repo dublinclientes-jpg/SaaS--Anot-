@@ -1,0 +1,1 @@
+ALTER VIEW v_public_stores SET (security_invoker = true);

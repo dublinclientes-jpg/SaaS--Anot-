@@ -1,0 +1,824 @@
+#lovable-badge {
+  display: none !important;
+}
+
+/* Poppins loaded via @fontsource in main.tsx (4 weights only) — no render-blocking @import */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Anotô - Design System - Clean & Professional */
+
+/* Instagram Stories gradient ring */
+.story-ring-gradient {
+  background: linear-gradient(
+    135deg,
+    hsl(48 96% 55%) 0%,
+    hsl(330 85% 56%) 55%,
+    hsl(264 72% 51%) 100%
+  );
+}
+
+
+/* Price update pulse animation */
+@keyframes price-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 hsl(142 71% 45% / 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 8px hsl(142 71% 45% / 0);
+  }
+}
+
+.animate-price-pulse {
+  animation: price-pulse 0.8s ease-out 3;
+}
+
+/* Sidebar icon pop animation on active change */
+@-webkit-keyframes icon-pop {
+  0% { -webkit-transform: scale(1); transform: scale(1); }
+  40% { -webkit-transform: scale(1.25); transform: scale(1.25); }
+  70% { -webkit-transform: scale(0.95); transform: scale(0.95); }
+  100% { -webkit-transform: scale(1); transform: scale(1); }
+}
+@keyframes icon-pop {
+  0% { -webkit-transform: scale(1); transform: scale(1); }
+  40% { -webkit-transform: scale(1.25); transform: scale(1.25); }
+  70% { -webkit-transform: scale(0.95); transform: scale(0.95); }
+  100% { -webkit-transform: scale(1); transform: scale(1); }
+}
+
+.animate-icon-pop {
+  display: inline-flex;
+  transform-origin: center;
+  -webkit-animation: icon-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: icon-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+  
+  :root {
+    /* Base tokens - Clean & Minimal */
+    --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-storefront: 'Poppins', system-ui, -apple-system, sans-serif;
+    --radius: 0.5rem;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08);
+    --transition: 0.15s ease;
+    
+    /* ===== LIGHT MODE - Soft Gray ===== */
+    --background: 240 33% 99%;
+    --foreground: 220 13% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 13% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 18%;
+
+    /* Primary - Brand Yellow #FDB02B */
+    --primary: 39 98% 58%;
+    --primary-foreground: 0 0% 10%;
+
+    /* Secondary - Soft Gray */
+    --secondary: 0 0% 95%;
+    --secondary-foreground: 220 13% 18%;
+
+    /* Muted - Storefront background #FAFAFD */
+    --muted: 240 33% 99%;
+    --muted-foreground: 220 9% 46%;
+
+    /* Accent - Yellow tint */
+    --accent: 39 98% 95%;
+    --accent-foreground: 39 98% 35%;
+
+    --destructive: 350 89% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success - Green #22C55E */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 100%;
+    --ring: 39 98% 58%;
+
+    /* Surface for cards/elevated elements */
+    --surface: 0 0% 100%;
+    
+    /* Sidebar tokens - Premium Amber (Admin only) */
+    --sidebar-bg: 45 93% 58%;
+    --sidebar-bg-end: 45 93% 53%;
+    --sidebar-border: 45 80% 45%;
+    --sidebar-hover: 45 93% 53%;
+    --sidebar-active: 45 93% 48%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-foreground-muted: 0 0% 30%;
+    --sidebar-accent: 45 80% 50%;
+    --sidebar-accent-foreground: 0 0% 5%;
+    --sidebar-ring: 45 93% 40%;
+    --sidebar-button-bg: 0 0% 0%;
+    --sidebar-button-hover: 0 0% 15%;
+    --sidebar-indicator: 0 0% 0%;
+    --sidebar-primary: 0 0% 10%;
+    --sidebar-primary-foreground: 45 93% 58%;
+    
+    /* Admin specific - Premium Amber */
+    --admin-accent: 45 93% 58%;
+    --admin-accent-foreground: 0 0% 0%;
+    
+    /* Chart colors */
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --chart-primary: 152 69% 40%;
+    --chart-gradient-start: 152 69% 40%;
+    --chart-gradient-end: 152 69% 50%;
+    /* Micro-interaction tokens */
+    --transition-fast: 0.1s ease;
+    --transition-base: 0.2s ease;
+    --transition-slow: 0.3s ease-out;
+    --transition-spring: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .dark {
+    /* ===== DARK MODE - Elegant Dark ===== */
+    --background: 224 15% 8%;
+    --foreground: 210 20% 98%;
+
+    /* Glass card effect */
+    --card: 224 15% 11%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 224 15% 11%;
+    --popover-foreground: 210 20% 98%;
+
+    /* Primary - Brand Yellow #FEDE01 */
+    --primary: 53 99% 56%;
+    --primary-foreground: 0 0% 0%;
+
+    /* Secondary - Slate */
+    --secondary: 215 20% 18%;
+    --secondary-foreground: 210 20% 98%;
+
+    /* Muted - Dark Slate */
+    --muted: 215 20% 14%;
+    --muted-foreground: 215 14% 55%;
+
+    /* Accent - Subtle Yellow tint in dark */
+    --accent: 53 30% 15%;
+    --accent-foreground: 53 99% 70%;
+
+    --destructive: 0 62% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success - Vivid Green for dark */
+    --success: 152 80% 50%;
+    --success-foreground: 0 0% 10%;
+
+    --border: 215 20% 18%;
+    --input: 215 20% 18%;
+    --ring: 152 80% 50%;
+    
+    /* Surface for cards */
+    --surface: 224 15% 11%;
+    
+    /* Sidebar dark mode - Brand Yellow #FEDE01 */
+    --sidebar-bg: 53 99% 50%;
+    --sidebar-bg-end: 53 99% 45%;
+    --sidebar-border: 53 80% 38%;
+    --sidebar-hover: 53 99% 45%;
+    --sidebar-active: 53 99% 40%;
+    --sidebar-foreground: 0 0% 5%;
+    --sidebar-foreground-muted: 0 0% 20%;
+    --sidebar-accent: 53 80% 42%;
+    --sidebar-accent-foreground: 0 0% 5%;
+    --sidebar-ring: 53 99% 35%;
+    --sidebar-button-bg: 53 99% 52%;
+    --sidebar-button-hover: 53 99% 45%;
+    --sidebar-indicator: 0 0% 0%;
+    --sidebar-primary: 0 0% 5%;
+    --sidebar-primary-foreground: 53 99% 50%;
+    
+    /* Admin specific - Green accent in dark */
+    --admin-accent: 152 80% 50%;
+    --admin-accent-foreground: 0 0% 10%;
+    --admin-neon: 152 80% 50%;
+    
+    /* Chart colors - Vivid Green in dark mode */
+    --chart-primary: 152 80% 50%;
+    --chart-gradient-start: 152 80% 50%;
+    --chart-gradient-end: 152 80% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    height: 100%;
+    height: -webkit-fill-available;
+  }
+
+  /* Respect reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-main);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100%;
+    min-height: -webkit-fill-available;
+  }
+
+  body[data-scroll-locked] {
+    --removed-body-scroll-bar-size: 0px !important;
+    margin-right: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Focus visible for accessibility */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  /* Skip link for accessibility */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 
+           focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-lg;
+  }
+}
+
+/* Performance utilities */
+.will-change-transform {
+  will-change: transform;
+}
+
+.scroll-optimized {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Content visibility optimization for long lists */
+.content-visibility-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 500px;
+}
+
+/* Ripple removed — unused */
+
+@layer components {
+  /* Gradient utilities */
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+  }
+
+  .gradient-hero {
+    background: linear-gradient(135deg, hsl(45 100% 50%) 0%, hsl(40 95% 50%) 100%);
+  }
+
+
+  /* Glass effect - improved for dark mode */
+  .glass {
+    @apply bg-white/80 backdrop-blur-md;
+  }
+  
+  .dark .glass {
+    @apply bg-black/40 backdrop-blur-md border border-white/10;
+  }
+
+  /* Shadow utilities */
+  .shadow-luxury {
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.25),
+                0 4px 6px -2px rgba(0, 0, 0, 0.1);
+  }
+
+  .dark .shadow-luxury {
+    box-shadow: none;
+    @apply border border-border;
+  }
+
+  .shadow-glow-primary {
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.3);
+  }
+
+  .shadow-glow-success {
+    box-shadow: 0 0 30px hsl(var(--success) / 0.3);
+  }
+
+  /* Card styles with hover */
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-hover {
+      @apply hover:translate-y-0;
+    }
+  }
+
+  /* Product card styles removed — unused (product-card-*, overlay, badge, content) */
+
+  /* Scrollbar hide */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+
+  /* Bottom sheet modal */
+  .bottom-sheet {
+    @apply fixed bottom-0 left-0 right-0 bg-card rounded-t-3xl shadow-2xl 
+           max-h-[90vh] overflow-y-auto animate-slide-up z-50;
+  }
+
+  .bottom-sheet-handle {
+    @apply w-12 h-1.5 bg-muted-foreground/30 rounded-full mx-auto mt-3 mb-2;
+  }
+
+  /* Modal overlay */
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center;
+  }
+
+  /* Safe area for mobile */
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 16px);
+  }
+
+  /* iOS scroll fix */
+  .ios-scroll {
+    -webkit-overflow-scrolling: touch;
+    overflow-y: auto;
+  }
+
+  /* Dynamic viewport height for iOS - with fallback */
+  .min-h-dvh {
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+  }
+  
+  @supports (min-height: 100dvh) {
+    .min-h-dvh {
+      min-height: 100dvh;
+    }
+  }
+
+  /* Minimum touch target - 44px for accessibility */
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+
+  /* Text truncation */
+  .text-truncate {
+    @apply overflow-hidden text-ellipsis whitespace-nowrap;
+  }
+
+  /* ===== ADMIN STYLES - Clean & Professional ===== */
+  
+  /* Stat numbers - clean, no glow in light mode */
+  .admin-stat-number {
+    @apply text-xl font-semibold tracking-tight text-foreground;
+  }
+
+  .dark .admin-stat-number {
+    @apply text-primary;
+  }
+
+  /* Admin cards - subtle, clean borders */
+  .admin-card {
+    @apply bg-card border border-border rounded-lg shadow-sm;
+  }
+
+  .dark .admin-card {
+    @apply bg-card border-border/50;
+  }
+
+  /* Glass card for dark mode admin */
+  .dark .admin-glass-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/30 rounded-lg;
+  }
+
+  /* Accent text - clean */
+  .admin-accent-text {
+    @apply text-primary font-medium;
+  }
+
+  .dark .admin-accent-text {
+    @apply text-primary;
+  }
+
+  /* Page header - consistent across all admin pages */
+  .admin-page-header {
+    @apply mb-6;
+  }
+  
+  .admin-page-title {
+    @apply text-xl font-semibold tracking-tight text-foreground;
+  }
+  
+  .admin-page-description {
+    @apply text-sm text-muted-foreground mt-0.5;
+  }
+
+  /* Compact table styles */
+  .admin-table-header {
+    @apply text-xs font-medium text-muted-foreground uppercase tracking-wide;
+  }
+  
+  .admin-table-cell {
+    @apply text-sm py-3;
+  }
+
+  /* Sidebar custom color support */
+  .sidebar-custom {
+    background-color: var(--sidebar-custom-bg, hsl(var(--sidebar-bg)));
+  }
+
+  .sidebar-custom [data-sidebar="content"] {
+    overscroll-behavior: contain;
+    background-color: inherit;
+  }
+
+  /* Compact admin text utilities */
+  .admin-text-xs {
+    @apply text-[11px] leading-tight text-muted-foreground;
+  }
+  
+  .admin-text-sm {
+    @apply text-xs leading-snug;
+  }
+  
+  /* Admin section divider */
+  .admin-section {
+    @apply space-y-4;
+  }
+  
+  .admin-section-title {
+    @apply text-sm font-medium text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from { 
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to { 
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Icon spin animation for sidebar */
+  @keyframes iconSpin360 {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .animate-icon-spin {
+    animation: iconSpin360 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Pulse animation for buttons */
+  .pulse-soft {
+    animation: pulseSoft 2s infinite;
+  }
+
+  @keyframes pulseSoft {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+  }
+
+
+  /* Responsive grid - auto-fit with minmax */
+  .grid-responsive {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  }
+
+  /* Focus ring for accessibility */
+  .focus-ring {
+    @apply focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  /* Shimmer animation for image loading */
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  .animate-shimmer {
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* Custom scrollbar for modals and scroll areas */
+  .custom-scrollbar,
+  [data-radix-scroll-area-viewport],
+  [role="dialog"] {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar,
+  [data-radix-scroll-area-viewport]::-webkit-scrollbar,
+  [role="dialog"]::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track,
+  [data-radix-scroll-area-viewport]::-webkit-scrollbar-track,
+  [role="dialog"]::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb,
+  [data-radix-scroll-area-viewport]::-webkit-scrollbar-thumb,
+  [role="dialog"]::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 3px;
+    transition: background 0.2s ease;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover,
+  [data-radix-scroll-area-viewport]::-webkit-scrollbar-thumb:hover,
+  [role="dialog"]::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+
+  /* Hide scrollbar when not hovering (smooth appearance) */
+  .custom-scrollbar:not(:hover)::-webkit-scrollbar-thumb,
+  [role="dialog"]:not(:hover)::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.15);
+  }
+}
+
+/* ===== PERFORMANCE OPTIMIZATIONS ===== */
+
+/* GPU acceleration for frequently animated elements */
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* Reduce paint area for fixed elements */
+.fixed-optimized {
+  contain: layout style paint;
+}
+
+/* Isolate stacking context for modals/overlays */
+.isolate-layer {
+  isolation: isolate;
+}
+
+/* Optimize text rendering */
+.text-optimized {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Skip offscreen content during paint */
+.content-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 200px;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .animate-price-pulse,
+  .animate-shimmer,
+  .animate-icon-spin,
+  .pulse-soft {
+    animation: none !important;
+  }
+
+  /* Keep sidebar active-icon feedback visible even with reduced motion */
+  .animate-icon-pop {
+    -webkit-animation-duration: 0.35s !important;
+    animation-duration: 0.35s !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Image optimization defaults */
+img {
+  content-visibility: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Lazy load images below fold */
+img[loading="lazy"] {
+  transition: opacity 0.3s ease;
+}
+
+/* ===== ACCESSIBILITY ENHANCEMENTS ===== */
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --border: 0 0% 30%;
+  }
+  
+  .dark {
+    --border: 0 0% 70%;
+  }
+}
+
+/* Forced colors mode (Windows High Contrast) */
+@media (forced-colors: active) {
+  .btn-primary,
+  .btn-secondary {
+    border: 2px solid currentColor;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print,
+  nav,
+  .sidebar,
+  .bottom-navigation,
+  button:not(.print-btn) {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .card {
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ===== TOUCH DEVICE OPTIMIZATIONS ===== */
+
+@media (hover: none) and (pointer: coarse) {
+  /* Larger touch targets on mobile */
+  button,
+  a,
+  [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Disable hover effects on touch devices */
+  .card-hover:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  
+  /* Prevent text selection on interactive elements */
+  button,
+  [role="button"] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* ===== LOADING STATES ===== */
+
+/* Error state */
+.error-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+/* ===== MICRO-INTERACTIONS ===== */
+
+/* Button press effect */
+.btn-press {
+  @apply transition-transform duration-100 ease-out;
+}
+
+.btn-press:active {
+  @apply scale-95;
+}
+
+/* Keyboard shortcut hint */
+.kbd-hint {
+  @apply px-1.5 py-0.5 text-[10px] font-mono bg-muted/80 text-muted-foreground rounded border border-border/50;
+}
+
+/* Status dot with pulse */
+.status-dot {
+  @apply w-2 h-2 rounded-full;
+}
+
+.status-dot.active {
+  @apply bg-success;
+  animation: statusPulse 2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(var(--success) / 0.4); }
+  50% { box-shadow: 0 0 0 6px hsl(var(--success) / 0); }
+}
+
+/* Table row highlight on hover */
+.table-row-interactive {
+  @apply transition-colors duration-150;
+}
+
+.table-row-interactive:hover {
+  @apply bg-muted/50;
+}
+
+/* Mobile-first utilities */
+.safe-area-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-area-pt {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.touch-manipulation {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
