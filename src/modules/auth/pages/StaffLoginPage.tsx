@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Eye, EyeOff, Lock, User, ArrowRight, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { MaskedInput } from "@/components/ui/masked-input";
 import logoFull from "@/assets/anoto-logo-full.png";
 import { getDefaultRouteForRole, setStaffSession, type StaffRole } from "@/modules/auth/hooks/useStaffAuth";
+import { staffAuthApi } from "@/shared/lib/api/staffAuthApi";
 
 export default function StaffLoginPage() {
   const navigate = useNavigate();
@@ -50,33 +50,7 @@ export default function StaffLoginPage() {
     setIsLoading(true);
 
     try {
-      // Use server-side authentication via edge function with action parameter
-      const SUPABASE_URL = "https://wxiyjvtqgvbvcscbxxnq.supabase.co";
-      const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind4aXlqdnRxZ3ZidmNzY2J4eG5xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjYxOTcxNjAsImV4cCI6MjA4MTc3MzE2MH0.03PrYEvv8xUUM-UVge_S4Kapo6RUBYkk5W0XPcxRg68";
-      
-      const response = await fetch(
-        `${SUPABASE_URL}/functions/v1/staff-auth?action=login`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'apikey': SUPABASE_ANON_KEY,
-          },
-          body: JSON.stringify({ cpf: actualCleanCpf, password }),
-        }
-      );
-      
-      const data = await response.json();
-      const error = !response.ok ? new Error(data?.error || 'Erro na requisição') : null;
-
-      
-
-      if (error) {
-        
-        toast.error("Erro ao fazer login");
-        setIsLoading(false);
-        return;
-      }
+      const data = await staffAuthApi.login({ cpf: actualCleanCpf, password });
 
       if (data?.error) {
         toast.error(data.error);

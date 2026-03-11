@@ -7,6 +7,7 @@
 import { useEffect, useRef } from "react";
 import { useStaffAuth, clearStaffSession, setStaffSession } from "./useStaffAuth";
 import { toast } from "sonner";
+import { staffAuthApi } from "@/shared/lib/api/staffAuthApi";
 
 // Verify every 5 minutes
 const VERIFY_INTERVAL_MS = 5 * 60 * 1000;
@@ -20,29 +21,10 @@ export function useStaffSessionVerifier() {
 
     const verify = async () => {
       try {
-        const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-        const anonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-
-        if (!supabaseUrl || !anonKey) return;
-
-        const response = await fetch(
-          `${supabaseUrl}/functions/v1/staff-auth?action=verify-session`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "apikey": anonKey,
-            },
-            body: JSON.stringify({
-              staff_id: staffSession.staffId,
-              store_id: staffSession.storeId,
-            }),
-          }
-        );
-
-        if (!response.ok) return; // Network/server error — don't logout
-
-        const result = await response.json();
+        const result = await staffAuthApi.verifySession({
+          staff_id: staffSession.staffId,
+          store_id: staffSession.storeId,
+        });
 
         if (!result.valid) {
           console.warn("Staff session invalidated server-side:", result.reason);

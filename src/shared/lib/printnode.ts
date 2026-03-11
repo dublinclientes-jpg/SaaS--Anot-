@@ -1,4 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
+import { buildEdgeFunctionUrl } from '@/shared/config/env';
 
 export interface PrintNodePrinter {
   id: number;
@@ -43,7 +44,7 @@ export interface PrintJobRecord {
 export async function testConnection(): Promise<{ success: boolean; account?: PrintNodeAccount; error?: string }> {
   try {
     const response = await fetch(
-      `https://wxiyjvtqgvbvcscbxxnq.supabase.co/functions/v1/printnode?action=whoami`,
+      buildEdgeFunctionUrl('printnode', 'whoami'),
       {
         method: 'GET',
         headers: {
@@ -72,7 +73,7 @@ export async function testConnection(): Promise<{ success: boolean; account?: Pr
 export async function listPrinters(): Promise<PrintNodePrinter[]> {
   try {
     const response = await fetch(
-      `https://wxiyjvtqgvbvcscbxxnq.supabase.co/functions/v1/printnode?action=printers`,
+      buildEdgeFunctionUrl('printnode', 'printers'),
       {
         method: 'GET',
         headers: {
@@ -120,7 +121,7 @@ export async function printJob(
     const base64Content = btoa(content);
 
     const response = await fetch(
-      `https://wxiyjvtqgvbvcscbxxnq.supabase.co/functions/v1/printnode?action=print`,
+      buildEdgeFunctionUrl('printnode', 'print'),
       {
         method: 'POST',
         headers: {
@@ -212,7 +213,7 @@ export async function retryPrintJob(
     // For retry, we need the original content - but we don't store it
     // So we'll just send a test/retry notification
     const response = await fetch(
-      `https://wxiyjvtqgvbvcscbxxnq.supabase.co/functions/v1/printnode?action=print`,
+      buildEdgeFunctionUrl('printnode', 'print'),
       {
         method: 'POST',
         headers: {
@@ -292,7 +293,7 @@ export async function getPrintJobHistory(storeId: string, limit: number = 50): P
 export async function getJobStatus(jobId: number): Promise<{ state?: string; error?: string } | null> {
   try {
     const response = await fetch(
-      `https://wxiyjvtqgvbvcscbxxnq.supabase.co/functions/v1/printnode?action=job-status&jobId=${jobId}`,
+      buildEdgeFunctionUrl('printnode', 'job-status', { jobId }),
       {
         method: 'GET',
         headers: {
@@ -321,7 +322,7 @@ export async function getJobStatus(jobId: number): Promise<{ state?: string; err
 export async function getPrinterStatus(printerId: number): Promise<{ online: boolean; state?: string; error?: string }> {
   try {
     const response = await fetch(
-      `https://wxiyjvtqgvbvcscbxxnq.supabase.co/functions/v1/printnode?action=printer-status&printerId=${printerId}`,
+      buildEdgeFunctionUrl('printnode', 'printer-status', { printerId }),
       {
         method: 'GET',
         headers: {
